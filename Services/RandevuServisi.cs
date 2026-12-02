@@ -140,6 +140,9 @@ namespace HastaneRandevu.Services
             if (randevu.DoktorId != doktorId)
                 return (false, "Bu randevuyu reddetme yetkiniz yok.");
 
+            if (randevu.Durum != AppointmentStatus.Bekliyor)
+                return (false, $"Bu randevu zaten '{randevu.DurumAdi}' durumunda.");
+
             randevu.Durum = AppointmentStatus.Reddedildi;
             randevu.ReddetmeNedeni = neden;
             randevu.GuncellenmeTarihi = DateTime.Now;
