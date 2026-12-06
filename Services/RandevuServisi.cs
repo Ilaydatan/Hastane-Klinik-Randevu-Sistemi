@@ -78,6 +78,10 @@ namespace HastaneRandevu.Services
         /// </summary>
         public async Task<(bool Basarili, string Mesaj, Randevu? Randevu)> RandevuOlusturAsync(Randevu randevu)
         {
+            // 3. Geçmiş tarih kontrolü
+            if (randevu.BaslangicZamani < DateTime.Now)
+                return (false, "Geçmiş bir tarih için randevu oluşturulamaz.", null);
+
             // 1. Çakışma kontrolü
             var cakismaVar = await CakismaVarMiAsync(randevu.DoktorId, randevu.BaslangicZamani, randevu.BitisZamani);
             if (cakismaVar)
@@ -94,9 +98,7 @@ namespace HastaneRandevu.Services
             if (!doktor.ZamanDilimindeUygunMu(randevu.BaslangicZamani, randevu.BitisZamani))
                 return (false, "Doktor seçilen saatte çalışmamaktadır. Lütfen uygun bir zaman dilimi seçin.", null);
 
-            // 3. Geçmiş tarih kontrolü
-            if (randevu.BaslangicZamani < DateTime.Now)
-                return (false, "Geçmiş bir tarih için randevu oluşturulamaz.", null);
+            
 
             // 4. Hizmet ücretini al
             var hizmet = await _db.Hizmetler.FindAsync(randevu.HizmetId);
