@@ -180,6 +180,8 @@ namespace HastaneRandevu.Services
             var randevu = await _db.Randevular.FindAsync(randevuId);
             if (randevu == null)
                 return (false, "Randevu bulunamadı.");
+            if (randevu.Durum != AppointmentStatus.Onaylandi)
+                return (false, $"'{randevu.DurumAdi}' durumundaki randevu tamamlanamaz. Sadece onaylı randevular tamamlanabilir.");
 
             randevu.Durum = AppointmentStatus.Tamamlandi;
             randevu.GuncellenmeTarihi = DateTime.Now;
