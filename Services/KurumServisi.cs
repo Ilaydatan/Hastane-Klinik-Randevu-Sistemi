@@ -5,6 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HastaneRandevu.Services
 {
+    /// <summary>
+    /// Hasta, doktor ve admin kullanıcılarını sorgulayan servis.
+    /// OOP: IKullaniciServisi arayüzünü uygular, AppDbContext bağımlılığı DI ile alınır.
+    /// </summary>
     public class KullaniciServisi : IKullaniciServisi
     {
         private readonly AppDbContext _db;
@@ -56,6 +60,10 @@ namespace HastaneRandevu.Services
                 .OrderBy(h => h.Soyad)
                 .ToListAsync();
     }
+    /// <summary>
+    /// Sağlık kurumu, bölüm ve hizmet işlemlerini yöneten servis.
+    /// OOP: IKurumServisi arayüzünü uygular. Silme işlemleri kaydı kaldırmaz, AktifMi = false yapar (soft delete).
+    /// </summary>
 
     public class KurumServisi : IKurumServisi
     {
