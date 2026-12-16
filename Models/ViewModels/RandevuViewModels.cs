@@ -21,7 +21,7 @@ namespace HastaneRandevu.Models.ViewModels
         [Display(Name = "Randevu Saati")]
         public DateTime? SeciliSaat { get; set; }
 
-        [StringLength(1000)]
+        [StringLength(300, ErrorMessage = "Notlar en fazla 300 karakter olabilir.")]
         [Display(Name = "Notlarınız (İsteğe Bağlı)")]
         public string? HastaNotlari { get; set; }
 
