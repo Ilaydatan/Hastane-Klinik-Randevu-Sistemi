@@ -90,6 +90,20 @@ HastaneRandevu/
 | Repository deseni | `Data/IRepository` ve `Data/Repository` |
 | Kapsülleme | Randevu kuralları controller'da değil servis katmanında tutulur |
 
+## Randevu İş Kuralları
+
+- Aynı doktora, aynı zaman aralığında çakışan ikinci bir randevu alınamaz. İptal edilen ve reddedilen randevular çakışma sayılmaz.
+- Randevu yalnızca doktorun tanımlı çalışma saatleri içinde alınabilir.
+- Geçmiş bir tarih ve saate randevu alınamaz.
+- Yeni randevu `Bekliyor` durumuyla oluşur ve doktorun onayını bekler.
+- Yalnızca `Bekliyor` durumundaki randevular onaylanabilir veya reddedilebilir. Reddederken ret nedeni zorunludur.
+- Yalnızca `Onaylandı` durumundaki randevular tamamlandı olarak işaretlenebilir.
+- Randevu, durumu iptale uygunsa hasta, ilgili doktor veya admin tarafından iptal edilebilir.
+- Randevu notları en fazla 300 karakter olabilir.
+- Kurum ve hizmet silme işlemleri kaydı veritabanından kaldırmaz, pasife alır (soft delete).
+
+
 ## Lisans
 
 Bu proje ders ödevi olarak hazırlanmıştır.
+
